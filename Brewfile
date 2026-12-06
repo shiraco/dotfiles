@@ -9,6 +9,8 @@ brew "docker"
 brew "ffmpeg"
 # GitHub command-line tool
 brew "gh"
+# Audit git repos for secrets
+brew "gitleaks"
 # Java-based project management
 brew "maven"
 # Open-source, cross-platform JavaScript runtime environment
