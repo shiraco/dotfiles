@@ -9,7 +9,7 @@
 [alias]
 	ignore = !"f() { local s=$1; shift; \
 		while [ $# -gt 0 ]; do s="$s,$1"; shift; done;\
-		curl "http://www.gitignore.io/api/$s"; }; f"
+		curl -sL "https://www.toptal.com/developers/gitignore/api/$s"; }; f"
 	co = checkout
 	st = status -sb
 	br = branch
@@ -29,3 +29,7 @@
     default = current
 [diff]
     algorithm = patience
+[init]
+    defaultBranch = main
+[pull]
+    rebase = true

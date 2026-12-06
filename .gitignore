@@ -1,2 +1,12 @@
-.vim/bundle/*
-!.vim/bundle/neobundle.vim
+.DS_Store
+
+# 秘密情報を誤ってコミットしないためのガード
+.ssh/
+*.pem
+*.key
+id_*
+.env
+.env.*
+*.local
+.netrc
+.npmrc
