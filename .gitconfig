@@ -33,3 +33,8 @@
     defaultBranch = main
 [pull]
     rebase = true
+
+# マシン固有・秘密の設定は ~/.gitconfig.local に書く（リポジトリに含めない）
+# 末尾に置くので、ここで書いた値は上の設定を上書きする
+[include]
+    path = ~/.gitconfig.local
