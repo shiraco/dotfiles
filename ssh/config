@@ -1,0 +1,8 @@
+# ~/.ssh/config  (~/dotfiles/ssh/config へのシンボリックリンク。public リポジトリ)
+# 知られたくないホストや社内サーバーは ~/.ssh/config.local に書く（リポジトリに含めない）
+Include ~/.ssh/config.local
+
+Host github.com
+  AddKeysToAgent yes
+  UseKeychain yes
+  IdentityFile ~/.ssh/id_ed25519

@@ -9,8 +9,10 @@ macOS の環境設定ファイル。
 | `.gitignore_global` | すべてのリポジトリで無視するファイル |
 | `.vimrc` | Vim の設定 |
 | `.zshrc` | zsh の設定（PATH・補完・`HOMEBREW_BUNDLE_FILE`） |
+| `ssh/config` | SSH の設定（GitHub 用、キーチェーン連携）。秘密鍵は含まない |
 | `~/.gitconfig.local`（リポジトリ外） | マシン固有・秘密の Git 設定。`.gitconfig` から読み込む |
 | `~/.zshrc.local`（リポジトリ外） | マシン固有・秘密の zsh 設定。`.zshrc` から読み込む |
+| `~/.ssh/config.local`（リポジトリ外） | 知られたくないホストの SSH 設定。`ssh/config` から読み込む |
 
 ## 新しい Mac のセットアップ
 
@@ -25,6 +27,8 @@ ln -s ~/dotfiles/.zshrc ~/.zshrc
 ln -s ~/dotfiles/.gitconfig ~/.gitconfig
 ln -s ~/dotfiles/.gitignore_global ~/.gitignore_global
 ln -s ~/dotfiles/.vimrc ~/.vimrc
+mkdir -p ~/.ssh && chmod 700 ~/.ssh
+ln -s ~/dotfiles/ssh/config ~/.ssh/config
 source ~/.zshrc
 
 # 4. まとめてインストール（HOMEBREW_BUNDLE_FILE は .zshrc で設定済み）
@@ -32,6 +36,8 @@ brew bundle
 ```
 
 退避した `~/.zshrc.bak` などにマシン固有の設定があれば、`~/.zshrc.local` に移す。
+
+SSH 鍵は Mac ごとに作り直す（リポジトリには入れない）。`gh auth login` で SSH を選べば、鍵の作成と GitHub への登録まで行われる。
 
 ## 注意事項（public リポジトリ）
 
@@ -43,6 +49,7 @@ brew bundle
   git config --file ~/.gitconfig.local user.email "work@example.com"
   ```
 - **`~/.zshrc` もリポジトリのファイルそのもの**。インストーラが「`~/.zshrc` に追記」する設定（`export XXX_API_KEY=...` など）はそのまま public になるので、`~/.zshrc.local` に移す。特定のマシンにしかないパスを使う alias や設定も `~/.zshrc.local` に書く。
+- **`ssh/config` に書いたホスト名は公開される**。社内サーバーや自宅の IP など知られたくないホストは `~/.ssh/config.local` に書く。秘密鍵（`~/.ssh/id_*`）は絶対に入れない。
 - **commit 前に必ず差分を確認する**。トークン・パスワード・認証用ヘルパーの設定などが紛れ込んでいないか見る。
   ```bash
   git -C ~/dotfiles diff
