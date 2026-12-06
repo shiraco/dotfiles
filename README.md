@@ -8,7 +8,9 @@ macOS の環境設定ファイル。
 | `.gitconfig` | Git の設定と alias |
 | `.gitignore_global` | すべてのリポジトリで無視するファイル |
 | `.vimrc` | Vim の設定 |
+| `.zshrc` | zsh の設定（PATH・補完・`HOMEBREW_BUNDLE_FILE`） |
 | `~/.gitconfig.local`（リポジトリ外） | マシン固有・秘密の Git 設定。`.gitconfig` から読み込む |
+| `~/.zshrc.local`（リポジトリ外） | マシン固有・秘密の zsh 設定。`.zshrc` から読み込む |
 
 ## 新しい Mac のセットアップ
 
@@ -17,22 +19,19 @@ macOS の環境設定ファイル。
 # 2. このリポジトリを clone
 git clone https://github.com/shiraco/dotfiles.git ~/dotfiles
 
-# 3. Brewfile の場所を設定（~/.zshrc に追記）
-echo 'export HOMEBREW_BUNDLE_FILE="$HOME/dotfiles/Brewfile"' >> ~/.zshrc
-source ~/.zshrc
-
-# 4. まとめてインストール
-brew bundle
-```
-
-設定ファイルはシンボリックリンクで使う（既存ファイルは先に退避する）。
-
-```bash
-[ -f ~/.gitconfig ] && mv ~/.gitconfig ~/.gitconfig.bak
+# 3. 設定ファイルをシンボリックリンクで配置（既存ファイルは先に退避する）
+for f in .zshrc .gitconfig; do [ -f ~/$f ] && [ ! -L ~/$f ] && mv ~/$f ~/$f.bak; done
+ln -s ~/dotfiles/.zshrc ~/.zshrc
 ln -s ~/dotfiles/.gitconfig ~/.gitconfig
 ln -s ~/dotfiles/.gitignore_global ~/.gitignore_global
 ln -s ~/dotfiles/.vimrc ~/.vimrc
+source ~/.zshrc
+
+# 4. まとめてインストール（HOMEBREW_BUNDLE_FILE は .zshrc で設定済み）
+brew bundle
 ```
+
+退避した `~/.zshrc.bak` などにマシン固有の設定があれば、`~/.zshrc.local` に移す。
 
 ## 注意事項（public リポジトリ）
 
@@ -43,6 +42,7 @@ ln -s ~/dotfiles/.vimrc ~/.vimrc
   ```bash
   git config --file ~/.gitconfig.local user.email "work@example.com"
   ```
+- **`~/.zshrc` もリポジトリのファイルそのもの**。インストーラが「`~/.zshrc` に追記」する設定（`export XXX_API_KEY=...` など）はそのまま public になるので、`~/.zshrc.local` に移す。特定のマシンにしかないパスを使う alias や設定も `~/.zshrc.local` に書く。
 - **commit 前に必ず差分を確認する**。トークン・パスワード・認証用ヘルパーの設定などが紛れ込んでいないか見る。
   ```bash
   git -C ~/dotfiles diff
