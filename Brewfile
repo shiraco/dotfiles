@@ -35,6 +35,8 @@ brew "souther-lang/souther/souther", trusted: true
 cask "1password-cli"
 # Terminal-based AI coding assistant
 cask "claude-code"
+# OpenAI's coding agent that runs in your terminal
+cask "codex"
 # Utility for customizing which browser to start
 cask "finicky"
 # Control your tools with a few keystrokes
